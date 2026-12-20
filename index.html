@@ -11,53 +11,50 @@
     html { scroll-behavior: smooth; }
     body { padding: 0; margin: 0; }
 
-    .project-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 24px 0;
-      border-bottom: 1px solid #e5e5e5;
+    .profile {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 16px;
     }
 
-    .project-row > div { min-width: 0; }
-    .project-row > .btn { flex-shrink: 0; }
+    .profile img {
+      grid-area: 1 / 2 / 4 / 3;
+      align-self: center;
+      width: clamp(132px, 23vw, 176px);
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      filter: grayscale(1) brightness(1.6) contrast(1.5) invert(1);
+    }
+
+    .chapter {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+    }
 
     @media (max-width: 520px) {
-      .project-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
+      .profile img {
+        grid-row: 1;
+        width: min(23vw, 96px);
+        aspect-ratio: 1;
+        margin-bottom: 14px;
       }
+
+      .profile > div { grid-column: 1 / -1; }
+      .chapter { grid-template-columns: 1fr; }
     }
 
-    .btn {
-      display: inline-block;
-      background: #111111;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 6px;
+    .bracket-link {
+      color: #111111;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.9rem;
       text-decoration: none;
-      transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
-      will-change: transform;
+      white-space: nowrap;
     }
 
-    .btn:hover {
-      background: #ffffff;
-      color: #111111;
-      box-shadow: inset 0 0 0 1px #111111;
-      transform: translateY(-1px);
-    }
-
-    .btn:active {
-      transform: translateY(0) scale(0.97);
-    }
-
-    .btn:focus-visible {
-      outline: 2px solid #3446eb;
-      outline-offset: 2px;
+    .bracket-link:hover, .bracket-link:focus-visible {
+      color: #3446eb;
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -4590,10 +4587,6 @@ var $author$project$Content$bio = {
 					_List_fromArray(
 					[
 						$author$project$Content$Plain('В 2025-2026 годах мне довелось поучаствовать в PROD (международная олимпиада по промышленной разработке), где я познакомился с кучей классных людей и процессами реальных it-компаний.')
-					]),
-					_List_fromArray(
-					[
-						$author$project$Content$Plain('Я по-прежнему интересуюсь разработкой языков программирования,  продолжаю изучать функциональное программирование при помощи gleam, совершенствую свои скиллы в бекенде, изучаю system design. ')
 					])
 				]),
 			period: '2025 – 2026',
@@ -5438,7 +5431,10 @@ var $author$project$Main$footerBlock = A2(
 				},
 				$author$project$Content$bio.contacts))
 		]));
+var $elm$html$Html$Attributes$alt = $elm$html$Html$Attributes$stringProperty('alt');
+var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
+var $elm$html$Html$img = _VirtualDom_node('img');
 var $author$project$Main$projectsLink = A2(
 	$elm$html$Html$div,
 	_List_fromArray(
@@ -5452,20 +5448,24 @@ var $author$project$Main$projectsLink = A2(
 			_List_fromArray(
 				[
 					$elm$html$Html$Attributes$href('#projects'),
-					A2($elm$html$Html$Attributes$style, 'color', '#111111'),
-					A2($elm$html$Html$Attributes$style, 'font-family', '\'IBM Plex Mono\', monospace'),
-					A2($elm$html$Html$Attributes$style, 'font-size', '0.9rem'),
-					A2($elm$html$Html$Attributes$style, 'text-decoration', 'none')
+					$elm$html$Html$Attributes$class('bracket-link')
 				]),
 			_List_fromArray(
 				[
 					$elm$html$Html$text('[ Проекты ]')
 				]))
 		]));
+var $elm$html$Html$Attributes$src = function (url) {
+	return A2(
+		$elm$html$Html$Attributes$stringProperty,
+		'src',
+		_VirtualDom_noJavaScriptOrHtmlUri(url));
+};
 var $author$project$Main$headerBlock = A2(
 	$elm$html$Html$div,
 	_List_fromArray(
 		[
+			$elm$html$Html$Attributes$class('profile'),
 			A2($elm$html$Html$Attributes$style, 'padding-bottom', '32px'),
 			A2($elm$html$Html$Attributes$style, 'margin-bottom', '36px'),
 			A2($elm$html$Html$Attributes$style, 'border-bottom', '1px solid #e5e5e5')
@@ -5485,6 +5485,14 @@ var $author$project$Main$headerBlock = A2(
 				[
 					$elm$html$Html$text($author$project$Content$bio.title)
 				])),
+			A2(
+			$elm$html$Html$img,
+			_List_fromArray(
+				[
+					$elm$html$Html$Attributes$src('portrait-lines.webp'),
+					$elm$html$Html$Attributes$alt('Контурный портрет k1ngmang')
+				]),
+			_List_Nil),
 			A2(
 			$elm$html$Html$div,
 			_List_fromArray(
@@ -5581,8 +5589,7 @@ var $author$project$Main$viewChapter = function (chapter) {
 		$elm$html$Html$div,
 		_List_fromArray(
 			[
-				A2($elm$html$Html$Attributes$style, 'display', 'grid'),
-				A2($elm$html$Html$Attributes$style, 'grid-template-columns', '150px 1fr'),
+				$elm$html$Html$Attributes$class('chapter'),
 				A2($elm$html$Html$Attributes$style, 'gap', '10px 28px'),
 				A2($elm$html$Html$Attributes$style, 'margin-bottom', '36px')
 			]),
@@ -5630,47 +5637,16 @@ var $author$project$Main$viewChapter = function (chapter) {
 			]));
 };
 var $elm$html$Html$ul = _VirtualDom_node('ul');
-var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
 var $elm$html$Html$li = _VirtualDom_node('li');
 var $author$project$Main$viewProject = function (project) {
 	return A2(
 		$elm$html$Html$li,
 		_List_fromArray(
 			[
-				$elm$html$Html$Attributes$class('project-row')
+				A2($elm$html$Html$Attributes$style, 'margin-bottom', '14px')
 			]),
 		_List_fromArray(
 			[
-				A2(
-				$elm$html$Html$div,
-				_List_Nil,
-				_List_fromArray(
-					[
-						A2(
-						$elm$html$Html$h3,
-						_List_fromArray(
-							[
-								A2($elm$html$Html$Attributes$style, 'margin', '0 0 8px'),
-								A2($elm$html$Html$Attributes$style, 'font-size', '1.1rem'),
-								A2($elm$html$Html$Attributes$style, 'font-weight', '600')
-							]),
-						_List_fromArray(
-							[
-								$elm$html$Html$text(project.title)
-							])),
-						A2(
-						$elm$html$Html$p,
-						_List_fromArray(
-							[
-								A2($elm$html$Html$Attributes$style, 'margin', '0'),
-								A2($elm$html$Html$Attributes$style, 'font-size', '0.95rem'),
-								A2($elm$html$Html$Attributes$style, 'color', '#3d3d3d')
-							]),
-						_List_fromArray(
-							[
-								$elm$html$Html$text(project.description)
-							]))
-					])),
 				A2(
 				$elm$html$Html$a,
 				_List_fromArray(
@@ -5678,12 +5654,13 @@ var $author$project$Main$viewProject = function (project) {
 						$elm$html$Html$Attributes$href(project.url),
 						$elm$html$Html$Attributes$target('_blank'),
 						$elm$html$Html$Attributes$rel('noreferrer'),
-						$elm$html$Html$Attributes$class('btn')
+						$elm$html$Html$Attributes$class('bracket-link')
 					]),
 				_List_fromArray(
 					[
-						$elm$html$Html$text('[ Перейти ]')
-					]))
+						$elm$html$Html$text('[ ' + (project.title + ' ]'))
+					])),
+				$elm$html$Html$text(' — ' + project.description)
 			]));
 };
 var $author$project$Main$viewProjects = function (projects) {
@@ -5691,10 +5668,8 @@ var $author$project$Main$viewProjects = function (projects) {
 		$elm$html$Html$ul,
 		_List_fromArray(
 			[
-				A2($elm$html$Html$Attributes$style, 'list-style', 'none'),
 				A2($elm$html$Html$Attributes$style, 'margin', '0'),
-				A2($elm$html$Html$Attributes$style, 'padding', '0'),
-				A2($elm$html$Html$Attributes$style, 'border-top', '1px solid #e5e5e5')
+				A2($elm$html$Html$Attributes$style, 'padding-left', '1.25em')
 			]),
 		A2($elm$core$List$map, $author$project$Main$viewProject, projects));
 };

@@ -2,8 +2,8 @@ module Main exposing (main)
 
 import Browser
 import Content exposing (Inline(..), Paragraph, bio)
-import Html exposing (Html, a, div, h1, h2, h3, li, p, text, ul)
-import Html.Attributes exposing (class, href, id, rel, style, target)
+import Html exposing (Html, a, div, h1, h2, h3, img, li, p, text, ul)
+import Html.Attributes exposing (alt, class, href, id, rel, src, style, target)
 
 
 type alias Model =
@@ -50,7 +50,8 @@ viewPage =
 headerBlock : Html Msg
 headerBlock =
     div
-        [ style "padding-bottom" "32px"
+        [ class "profile"
+        , style "padding-bottom" "32px"
         , style "margin-bottom" "36px"
         , style "border-bottom" "1px solid #e5e5e5"
         ]
@@ -61,6 +62,7 @@ headerBlock =
             , style "letter-spacing" "-0.04em"
             ]
             [ text bio.title ]
+        , img [ src "portrait-lines.webp", alt "Контурный портрет k1ngmang" ] []
         , div [ style "display" "flex", style "gap" "20px", style "flex-wrap" "wrap" ]
             (List.map (\contact -> contactLink contact.label contact.url) bio.contacts)
         , projectsLink
@@ -71,15 +73,7 @@ projectsLink : Html Msg
 projectsLink =
     div
         [ style "margin-top" "24px" ]
-        [ a
-            [ href "#projects"
-            , style "color" "#111111"
-            , style "font-family" "'IBM Plex Mono', monospace"
-            , style "font-size" "0.9rem"
-            , style "text-decoration" "none"
-            ]
-            [ text "[ Проекты ]" ]
-        ]
+        [ a [ href "#projects", class "bracket-link" ] [ text "[ Проекты ]" ] ]
 
 
 introBlock : Html Msg
@@ -112,8 +106,7 @@ sectionBlock sectionId title content =
 viewChapter : Content.Chapter -> Html Msg
 viewChapter chapter =
     div
-        [ style "display" "grid"
-        , style "grid-template-columns" "150px 1fr"
+        [ class "chapter"
         , style "gap" "10px 28px"
         , style "margin-bottom" "36px"
         ]
@@ -144,31 +137,21 @@ viewParagraph paragraph =
 
 viewProjects : List Content.Project -> Html Msg
 viewProjects projects =
-    ul
-        [ style "list-style" "none"
-        , style "margin" "0"
-        , style "padding" "0"
-        , style "border-top" "1px solid #e5e5e5"
-        ]
+    ul [ style "margin" "0", style "padding-left" "1.25em" ]
         (List.map viewProject projects)
 
 
 viewProject : Content.Project -> Html Msg
 viewProject project =
-    li [ class "project-row" ]
-        [ div []
-            [ h3 [ style "margin" "0 0 8px", style "font-size" "1.1rem", style "font-weight" "600" ]
-                [ text project.title ]
-            , p [ style "margin" "0", style "font-size" "0.95rem", style "color" "#3d3d3d" ]
-                [ text project.description ]
-            ]
-        , a
+    li [ style "margin-bottom" "14px" ]
+        [ a
             [ href project.url
             , target "_blank"
             , rel "noreferrer"
-            , class "btn"
+            , class "bracket-link"
             ]
-            [ text "[ Перейти ]" ]
+            [ text ("[ " ++ project.title ++ " ]") ]
+        , text (" — " ++ project.description)
         ]
 
 
