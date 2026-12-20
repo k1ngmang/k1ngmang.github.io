@@ -1,35 +1,33 @@
-module Main exposing (main)
+port module Main exposing (main)
 
 import Browser
 import Content exposing (Inline(..), Paragraph, bio)
-import Html exposing (Html, a, div, h1, h2, h3, img, li, p, text, ul)
+import Html exposing (Html, a, button, div, h1, h2, h3, img, li, p, text, ul)
 import Html.Attributes exposing (alt, class, href, id, rel, src, style, target)
+import Html.Events exposing (onClick)
 
 
-type alias Model =
-    ()
+port setDarkTheme : Bool -> Cmd msg
 
 
 type Msg
-    = NoOp
+    = ToggleTheme
 
 
-main : Program () Model Msg
+main : Program Bool Bool Msg
 main =
     Browser.document
-        { init = \_ -> ( (), Cmd.none )
-        , update = \_ model -> ( model, Cmd.none )
+        { init = \dark -> ( dark, Cmd.none )
+        , update = \ToggleTheme dark -> ( not dark, setDarkTheme (not dark) )
         , subscriptions = \_ -> Sub.none
-        , view = \_ -> { title = bio.title, body = [ viewPage ] }
+        , view = \dark -> { title = bio.title, body = [ viewPage dark ] }
         }
 
 
-viewPage : Html Msg
-viewPage =
+viewPage : Bool -> Html Msg
+viewPage dark =
     div
         [ style "min-height" "100vh"
-        , style "background" "#ffffff"
-        , style "color" "#111111"
         , style "font-family" "'IBM Plex Sans', system-ui, sans-serif"
         , style "line-height" "1.6"
         , style "padding" "48px 20px 80px"
@@ -38,7 +36,7 @@ viewPage =
             [ style "max-width" "760px"
             , style "margin" "0 auto"
             ]
-            [ headerBlock
+            [ headerBlock dark
             , introBlock
             , sectionBlock "history" "История" (List.map viewChapter bio.chapters)
             , sectionBlock "projects" "Проекты" [ viewProjects bio.projects ]
@@ -47,13 +45,13 @@ viewPage =
         ]
 
 
-headerBlock : Html Msg
-headerBlock =
+headerBlock : Bool -> Html Msg
+headerBlock dark =
     div
         [ class "profile"
         , style "padding-bottom" "32px"
         , style "margin-bottom" "36px"
-        , style "border-bottom" "1px solid #e5e5e5"
+        , style "border-bottom" "1px solid var(--line)"
         ]
         [ h1
             [ style "margin" "0 0 14px"
@@ -65,15 +63,19 @@ headerBlock =
         , img [ src "portrait-lines.webp", alt "Контурный портрет k1ngmang" ] []
         , div [ style "display" "flex", style "gap" "20px", style "flex-wrap" "wrap" ]
             (List.map (\contact -> contactLink contact.label contact.url) bio.contacts)
-        , projectsLink
+        , div [ class "profile-actions" ]
+            [ a [ href "#projects", class "bracket-link" ] [ text "[ Проекты ]" ]
+            , button [ class "bracket-link", onClick ToggleTheme ]
+                [ text
+                    (if dark then
+                        "[ Светлая тема ]"
+
+                     else
+                        "[ Тёмная тема ]"
+                    )
+                ]
+            ]
         ]
-
-
-projectsLink : Html Msg
-projectsLink =
-    div
-        [ style "margin-top" "24px" ]
-        [ a [ href "#projects", class "bracket-link" ] [ text "[ Проекты ]" ] ]
 
 
 introBlock : Html Msg
@@ -96,7 +98,7 @@ sectionBlock sectionId title content =
             , style "font-weight" "700"
             , style "text-transform" "uppercase"
             , style "letter-spacing" "0.12em"
-            , style "color" "#6b6b6b"
+            , style "color" "var(--muted)"
             ]
             [ text title ]
         , div [] content
@@ -113,7 +115,7 @@ viewChapter chapter =
         [ div
             [ style "font-size" "0.9rem"
             , style "font-weight" "600"
-            , style "color" "#6b6b6b"
+            , style "color" "var(--muted)"
             , style "padding-top" "4px"
             ]
             [ text chapter.period ]
@@ -166,7 +168,7 @@ viewInline inline =
                 [ href url_
                 , target "_blank"
                 , rel "noreferrer"
-                , style "color" "#3446eb"
+                , style "color" "var(--link)"
                 , style "text-decoration" "underline"
                 ]
                 [ text label ]
@@ -177,14 +179,14 @@ footerBlock =
     div
         [ style "margin-top" "64px"
         , style "padding-top" "28px"
-        , style "border-top" "1px solid #e5e5e5"
+        , style "border-top" "1px solid var(--line)"
         , style "display" "flex"
         , style "flex-wrap" "wrap"
         , style "gap" "20px"
         , style "justify-content" "space-between"
         , style "align-items" "center"
         ]
-        [ div [ style "font-size" "0.95rem", style "color" "#6b6b6b" ]
+        [ div [ style "font-size" "0.95rem", style "color" "var(--muted)" ]
             [ text "ссылки ->" ]
         , div [ style "display" "flex", style "gap" "20px", style "flex-wrap" "wrap" ]
             (List.map (\contact -> contactLink contact.label contact.url) bio.contacts)
@@ -197,9 +199,9 @@ contactLink label url_ =
         [ href url_
         , target "_blank"
         , rel "noreferrer"
-        , style "color" "#111111"
+        , style "color" "inherit"
         , style "text-decoration" "none"
-        , style "border-bottom" "1px solid #111111"
+        , style "border-bottom" "1px solid currentColor"
         , style "padding-bottom" "2px"
         ]
         [ text label ]
