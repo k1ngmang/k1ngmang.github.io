@@ -1,14 +1,43 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const root = document.documentElement;
+    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+    } catch {
+      // Storage may be disabled.
+    }
+    root.dataset.theme = dark ? 'dark' : 'light';
+  </script>
   <title>k1ngmang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+      background: #fff;
+      color: #111;
+      --muted: #6b6b6b;
+      --line: #e5e5e5;
+      --link: #3446eb;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      background: #171717;
+      color: #eee;
+      --muted: #aaa;
+      --line: #393939;
+      --link: #a4b2ff;
+    }
+
     body { padding: 0; margin: 0; }
 
     .profile {
@@ -25,6 +54,27 @@
       object-fit: cover;
       object-position: center top;
       filter: grayscale(1) brightness(1.6) contrast(1.5) invert(1);
+    }
+
+    [data-theme="dark"] .profile img {
+      filter: grayscale(1) brightness(1.6) contrast(1.5);
+      mix-blend-mode: screen;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .profile-actions button {
+      padding: 0;
+      border: 0;
+      background: none;
+      line-height: inherit;
+      cursor: pointer;
     }
 
     .chapter {
@@ -45,7 +95,7 @@
     }
 
     .bracket-link {
-      color: #111111;
+      color: inherit;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.9rem;
       text-decoration: none;
@@ -53,7 +103,7 @@
     }
 
     .bracket-link:hover, .bracket-link:focus-visible {
-      color: #3446eb;
+      color: var(--link);
       text-decoration: underline;
     }
   </style>
@@ -5035,6 +5085,7 @@ var $elm$core$Result$isOk = function (result) {
 		return false;
 	}
 };
+var $elm$json$Json$Decode$bool = _Json_decodeBool;
 var $elm$json$Json$Decode$map = _Json_map1;
 var $elm$json$Json$Decode$map2 = _Json_map2;
 var $elm$json$Json$Decode$succeed = _Json_succeed;
@@ -5353,6 +5404,9 @@ var $elm$core$Platform$Cmd$batch = _Platform_batch;
 var $elm$core$Platform$Cmd$none = $elm$core$Platform$Cmd$batch(_List_Nil);
 var $elm$core$Platform$Sub$batch = _Platform_batch;
 var $elm$core$Platform$Sub$none = $elm$core$Platform$Sub$batch(_List_Nil);
+var $elm$core$Basics$not = _Basics_not;
+var $elm$json$Json$Encode$bool = _Json_wrap;
+var $author$project$Main$setDarkTheme = _Platform_outgoingPort('setDarkTheme', $elm$json$Json$Encode$bool);
 var $elm$html$Html$div = _VirtualDom_node('div');
 var $elm$html$Html$a = _VirtualDom_node('a');
 var $elm$json$Json$Encode$string = _Json_wrap;
@@ -5384,9 +5438,9 @@ var $author$project$Main$contactLink = F2(
 					$elm$html$Html$Attributes$href(url_),
 					$elm$html$Html$Attributes$target('_blank'),
 					$elm$html$Html$Attributes$rel('noreferrer'),
-					A2($elm$html$Html$Attributes$style, 'color', '#111111'),
+					A2($elm$html$Html$Attributes$style, 'color', 'inherit'),
 					A2($elm$html$Html$Attributes$style, 'text-decoration', 'none'),
-					A2($elm$html$Html$Attributes$style, 'border-bottom', '1px solid #111111'),
+					A2($elm$html$Html$Attributes$style, 'border-bottom', '1px solid currentColor'),
 					A2($elm$html$Html$Attributes$style, 'padding-bottom', '2px')
 				]),
 			_List_fromArray(
@@ -5400,7 +5454,7 @@ var $author$project$Main$footerBlock = A2(
 		[
 			A2($elm$html$Html$Attributes$style, 'margin-top', '64px'),
 			A2($elm$html$Html$Attributes$style, 'padding-top', '28px'),
-			A2($elm$html$Html$Attributes$style, 'border-top', '1px solid #e5e5e5'),
+			A2($elm$html$Html$Attributes$style, 'border-top', '1px solid var(--line)'),
 			A2($elm$html$Html$Attributes$style, 'display', 'flex'),
 			A2($elm$html$Html$Attributes$style, 'flex-wrap', 'wrap'),
 			A2($elm$html$Html$Attributes$style, 'gap', '20px'),
@@ -5414,7 +5468,7 @@ var $author$project$Main$footerBlock = A2(
 			_List_fromArray(
 				[
 					A2($elm$html$Html$Attributes$style, 'font-size', '0.95rem'),
-					A2($elm$html$Html$Attributes$style, 'color', '#6b6b6b')
+					A2($elm$html$Html$Attributes$style, 'color', 'var(--muted)')
 				]),
 			_List_fromArray(
 				[
@@ -5435,84 +5489,116 @@ var $author$project$Main$footerBlock = A2(
 				},
 				$author$project$Content$bio.contacts))
 		]));
+var $author$project$Main$ToggleTheme = {$: 'ToggleTheme'};
 var $elm$html$Html$Attributes$alt = $elm$html$Html$Attributes$stringProperty('alt');
+var $elm$html$Html$button = _VirtualDom_node('button');
 var $elm$html$Html$Attributes$class = $elm$html$Html$Attributes$stringProperty('className');
 var $elm$html$Html$h1 = _VirtualDom_node('h1');
 var $elm$html$Html$img = _VirtualDom_node('img');
-var $author$project$Main$projectsLink = A2(
-	$elm$html$Html$div,
-	_List_fromArray(
-		[
-			A2($elm$html$Html$Attributes$style, 'margin-top', '24px')
-		]),
-	_List_fromArray(
-		[
-			A2(
-			$elm$html$Html$a,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$href('#projects'),
-					$elm$html$Html$Attributes$class('bracket-link')
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text('[ Проекты ]')
-				]))
-		]));
+var $elm$virtual_dom$VirtualDom$Normal = function (a) {
+	return {$: 'Normal', a: a};
+};
+var $elm$virtual_dom$VirtualDom$on = _VirtualDom_on;
+var $elm$html$Html$Events$on = F2(
+	function (event, decoder) {
+		return A2(
+			$elm$virtual_dom$VirtualDom$on,
+			event,
+			$elm$virtual_dom$VirtualDom$Normal(decoder));
+	});
+var $elm$html$Html$Events$onClick = function (msg) {
+	return A2(
+		$elm$html$Html$Events$on,
+		'click',
+		$elm$json$Json$Decode$succeed(msg));
+};
 var $elm$html$Html$Attributes$src = function (url) {
 	return A2(
 		$elm$html$Html$Attributes$stringProperty,
 		'src',
 		_VirtualDom_noJavaScriptOrHtmlUri(url));
 };
-var $author$project$Main$headerBlock = A2(
-	$elm$html$Html$div,
-	_List_fromArray(
-		[
-			$elm$html$Html$Attributes$class('profile'),
-			A2($elm$html$Html$Attributes$style, 'padding-bottom', '32px'),
-			A2($elm$html$Html$Attributes$style, 'margin-bottom', '36px'),
-			A2($elm$html$Html$Attributes$style, 'border-bottom', '1px solid #e5e5e5')
-		]),
-	_List_fromArray(
-		[
-			A2(
-			$elm$html$Html$h1,
-			_List_fromArray(
-				[
-					A2($elm$html$Html$Attributes$style, 'margin', '0 0 14px'),
-					A2($elm$html$Html$Attributes$style, 'font-size', 'clamp(2.6rem, 7vw, 4.6rem)'),
-					A2($elm$html$Html$Attributes$style, 'font-weight', '600'),
-					A2($elm$html$Html$Attributes$style, 'letter-spacing', '-0.04em')
-				]),
-			_List_fromArray(
-				[
-					$elm$html$Html$text($author$project$Content$bio.title)
-				])),
-			A2(
-			$elm$html$Html$img,
-			_List_fromArray(
-				[
-					$elm$html$Html$Attributes$src('portrait-lines.webp'),
-					$elm$html$Html$Attributes$alt('Контурный портрет k1ngmang')
-				]),
-			_List_Nil),
-			A2(
-			$elm$html$Html$div,
-			_List_fromArray(
-				[
-					A2($elm$html$Html$Attributes$style, 'display', 'flex'),
-					A2($elm$html$Html$Attributes$style, 'gap', '20px'),
-					A2($elm$html$Html$Attributes$style, 'flex-wrap', 'wrap')
-				]),
-			A2(
-				$elm$core$List$map,
-				function (contact) {
-					return A2($author$project$Main$contactLink, contact.label, contact.url);
-				},
-				$author$project$Content$bio.contacts)),
-			$author$project$Main$projectsLink
-		]));
+var $author$project$Main$headerBlock = function (dark) {
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				$elm$html$Html$Attributes$class('profile'),
+				A2($elm$html$Html$Attributes$style, 'padding-bottom', '32px'),
+				A2($elm$html$Html$Attributes$style, 'margin-bottom', '36px'),
+				A2($elm$html$Html$Attributes$style, 'border-bottom', '1px solid var(--line)')
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$elm$html$Html$h1,
+				_List_fromArray(
+					[
+						A2($elm$html$Html$Attributes$style, 'margin', '0 0 14px'),
+						A2($elm$html$Html$Attributes$style, 'font-size', 'clamp(2.6rem, 7vw, 4.6rem)'),
+						A2($elm$html$Html$Attributes$style, 'font-weight', '600'),
+						A2($elm$html$Html$Attributes$style, 'letter-spacing', '-0.04em')
+					]),
+				_List_fromArray(
+					[
+						$elm$html$Html$text($author$project$Content$bio.title)
+					])),
+				A2(
+				$elm$html$Html$img,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$src('portrait-lines.webp'),
+						$elm$html$Html$Attributes$alt('Контурный портрет k1ngmang')
+					]),
+				_List_Nil),
+				A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						A2($elm$html$Html$Attributes$style, 'display', 'flex'),
+						A2($elm$html$Html$Attributes$style, 'gap', '20px'),
+						A2($elm$html$Html$Attributes$style, 'flex-wrap', 'wrap')
+					]),
+				A2(
+					$elm$core$List$map,
+					function (contact) {
+						return A2($author$project$Main$contactLink, contact.label, contact.url);
+					},
+					$author$project$Content$bio.contacts)),
+				A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						$elm$html$Html$Attributes$class('profile-actions')
+					]),
+				_List_fromArray(
+					[
+						A2(
+						$elm$html$Html$a,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$href('#projects'),
+								$elm$html$Html$Attributes$class('bracket-link')
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text('[ Проекты ]')
+							])),
+						A2(
+						$elm$html$Html$button,
+						_List_fromArray(
+							[
+								$elm$html$Html$Attributes$class('bracket-link'),
+								$elm$html$Html$Events$onClick($author$project$Main$ToggleTheme)
+							]),
+						_List_fromArray(
+							[
+								$elm$html$Html$text(
+								dark ? '[ Светлая тема ]' : '[ Тёмная тема ]')
+							]))
+					]))
+			]));
+};
 var $elm$html$Html$p = _VirtualDom_node('p');
 var $author$project$Main$viewInline = function (inline) {
 	if (inline.$ === 'Plain') {
@@ -5528,7 +5614,7 @@ var $author$project$Main$viewInline = function (inline) {
 					$elm$html$Html$Attributes$href(url_),
 					$elm$html$Html$Attributes$target('_blank'),
 					$elm$html$Html$Attributes$rel('noreferrer'),
-					A2($elm$html$Html$Attributes$style, 'color', '#3446eb'),
+					A2($elm$html$Html$Attributes$style, 'color', 'var(--link)'),
 					A2($elm$html$Html$Attributes$style, 'text-decoration', 'underline')
 				]),
 			_List_fromArray(
@@ -5578,7 +5664,7 @@ var $author$project$Main$sectionBlock = F3(
 							A2($elm$html$Html$Attributes$style, 'font-weight', '700'),
 							A2($elm$html$Html$Attributes$style, 'text-transform', 'uppercase'),
 							A2($elm$html$Html$Attributes$style, 'letter-spacing', '0.12em'),
-							A2($elm$html$Html$Attributes$style, 'color', '#6b6b6b')
+							A2($elm$html$Html$Attributes$style, 'color', 'var(--muted)')
 						]),
 					_List_fromArray(
 						[
@@ -5605,7 +5691,7 @@ var $author$project$Main$viewChapter = function (chapter) {
 					[
 						A2($elm$html$Html$Attributes$style, 'font-size', '0.9rem'),
 						A2($elm$html$Html$Attributes$style, 'font-weight', '600'),
-						A2($elm$html$Html$Attributes$style, 'color', '#6b6b6b'),
+						A2($elm$html$Html$Attributes$style, 'color', 'var(--muted)'),
 						A2($elm$html$Html$Attributes$style, 'padding-top', '4px')
 					]),
 				_List_fromArray(
@@ -5677,74 +5763,85 @@ var $author$project$Main$viewProjects = function (projects) {
 			]),
 		A2($elm$core$List$map, $author$project$Main$viewProject, projects));
 };
-var $author$project$Main$viewPage = A2(
-	$elm$html$Html$div,
-	_List_fromArray(
-		[
-			A2($elm$html$Html$Attributes$style, 'min-height', '100vh'),
-			A2($elm$html$Html$Attributes$style, 'background', '#ffffff'),
-			A2($elm$html$Html$Attributes$style, 'color', '#111111'),
-			A2($elm$html$Html$Attributes$style, 'font-family', '\'IBM Plex Sans\', system-ui, sans-serif'),
-			A2($elm$html$Html$Attributes$style, 'line-height', '1.6'),
-			A2($elm$html$Html$Attributes$style, 'padding', '48px 20px 80px')
-		]),
-	_List_fromArray(
-		[
-			A2(
-			$elm$html$Html$div,
-			_List_fromArray(
-				[
-					A2($elm$html$Html$Attributes$style, 'max-width', '760px'),
-					A2($elm$html$Html$Attributes$style, 'margin', '0 auto')
-				]),
-			_List_fromArray(
-				[
-					$author$project$Main$headerBlock,
-					$author$project$Main$introBlock,
-					A3(
-					$author$project$Main$sectionBlock,
-					'history',
-					'История',
-					A2($elm$core$List$map, $author$project$Main$viewChapter, $author$project$Content$bio.chapters)),
-					A3(
-					$author$project$Main$sectionBlock,
-					'projects',
-					'Проекты',
-					_List_fromArray(
-						[
-							$author$project$Main$viewProjects($author$project$Content$bio.projects)
-						])),
-					$author$project$Main$footerBlock
-				]))
-		]));
+var $author$project$Main$viewPage = function (dark) {
+	return A2(
+		$elm$html$Html$div,
+		_List_fromArray(
+			[
+				A2($elm$html$Html$Attributes$style, 'min-height', '100vh'),
+				A2($elm$html$Html$Attributes$style, 'font-family', '\'IBM Plex Sans\', system-ui, sans-serif'),
+				A2($elm$html$Html$Attributes$style, 'line-height', '1.6'),
+				A2($elm$html$Html$Attributes$style, 'padding', '48px 20px 80px')
+			]),
+		_List_fromArray(
+			[
+				A2(
+				$elm$html$Html$div,
+				_List_fromArray(
+					[
+						A2($elm$html$Html$Attributes$style, 'max-width', '760px'),
+						A2($elm$html$Html$Attributes$style, 'margin', '0 auto')
+					]),
+				_List_fromArray(
+					[
+						$author$project$Main$headerBlock(dark),
+						$author$project$Main$introBlock,
+						A3(
+						$author$project$Main$sectionBlock,
+						'history',
+						'История',
+						A2($elm$core$List$map, $author$project$Main$viewChapter, $author$project$Content$bio.chapters)),
+						A3(
+						$author$project$Main$sectionBlock,
+						'projects',
+						'Проекты',
+						_List_fromArray(
+							[
+								$author$project$Main$viewProjects($author$project$Content$bio.projects)
+							])),
+						$author$project$Main$footerBlock
+					]))
+			]));
+};
 var $author$project$Main$main = $elm$browser$Browser$document(
 	{
-		init: function (_v0) {
-			return _Utils_Tuple2(_Utils_Tuple0, $elm$core$Platform$Cmd$none);
+		init: function (dark) {
+			return _Utils_Tuple2(dark, $elm$core$Platform$Cmd$none);
 		},
-		subscriptions: function (_v1) {
+		subscriptions: function (_v0) {
 			return $elm$core$Platform$Sub$none;
 		},
 		update: F2(
-			function (_v2, model) {
-				return _Utils_Tuple2(model, $elm$core$Platform$Cmd$none);
+			function (_v1, dark) {
+				return _Utils_Tuple2(
+					!dark,
+					$author$project$Main$setDarkTheme(!dark));
 			}),
-		view: function (_v3) {
+		view: function (dark) {
 			return {
 				body: _List_fromArray(
-					[$author$project$Main$viewPage]),
+					[
+						$author$project$Main$viewPage(dark)
+					]),
 				title: $author$project$Content$bio.title
 			};
 		}
 	});
-_Platform_export({'Main':{'init':$author$project$Main$main(
-	$elm$json$Json$Decode$succeed(_Utils_Tuple0))(0)}});}(this));
+_Platform_export({'Main':{'init':$author$project$Main$main($elm$json$Json$Decode$bool)(0)}});}(this));
 </script>
 
 <script>
 try
 {
-  Elm.Main.init({ node: document.getElementById("elm") });
+  const app = Elm.Main.init({ flags: dark });
+  app.ports.setDarkTheme.subscribe(isDark => {
+    root.dataset.theme = isDark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {
+      // The theme still works for this visit.
+    }
+  });
 }
 catch (e)
 {

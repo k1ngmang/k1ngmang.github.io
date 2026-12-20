@@ -1,14 +1,43 @@
 <!DOCTYPE HTML>
-<html>
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    const root = document.documentElement;
+    let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') dark = saved === 'dark';
+    } catch {
+      // Storage may be disabled.
+    }
+    root.dataset.theme = dark ? 'dark' : 'light';
+  </script>
   <title>k1ngmang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+      background: #fff;
+      color: #111;
+      --muted: #6b6b6b;
+      --line: #e5e5e5;
+      --link: #3446eb;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      background: #171717;
+      color: #eee;
+      --muted: #aaa;
+      --line: #393939;
+      --link: #a4b2ff;
+    }
+
     body { padding: 0; margin: 0; }
 
     .profile {
@@ -25,6 +54,27 @@
       object-fit: cover;
       object-position: center top;
       filter: grayscale(1) brightness(1.6) contrast(1.5) invert(1);
+    }
+
+    [data-theme="dark"] .profile img {
+      filter: grayscale(1) brightness(1.6) contrast(1.5);
+      mix-blend-mode: screen;
+    }
+
+    .profile-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      align-items: center;
+      margin-top: 24px;
+    }
+
+    .profile-actions button {
+      padding: 0;
+      border: 0;
+      background: none;
+      line-height: inherit;
+      cursor: pointer;
     }
 
     .chapter {
@@ -45,7 +95,7 @@
     }
 
     .bracket-link {
-      color: #111111;
+      color: inherit;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 0.9rem;
       text-decoration: none;
@@ -53,7 +103,7 @@
     }
 
     .bracket-link:hover, .bracket-link:focus-visible {
-      color: #3446eb;
+      color: var(--link);
       text-decoration: underline;
     }
   </style>
@@ -68,7 +118,15 @@
 <script>
 try
 {
-  Elm.Main.init({ node: document.getElementById("elm") });
+  const app = Elm.Main.init({ flags: dark });
+  app.ports.setDarkTheme.subscribe(isDark => {
+    root.dataset.theme = isDark ? 'dark' : 'light';
+    try {
+      localStorage.setItem('theme', root.dataset.theme);
+    } catch {
+      // The theme still works for this visit.
+    }
+  });
 }
 catch (e)
 {
